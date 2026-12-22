@@ -1,0 +1,13 @@
+{
+  "appId": "com.bemorewards.app",
+  "appName": "Bemo Rewards",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

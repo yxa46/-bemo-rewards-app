@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account, wallet balances, status, daily streaks, and referral state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "region": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "vipLevel": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "tickets": { "type": "integer" },
+        "referralCode": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9]+$" },
+        "referredBy": { "type": "string", "maxLength": 20 },
+        "referralsCount": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "lastDailyClaimDate": { "type": "string", "maxLength": 20 },
+        "adsWatchedToday": { "type": "integer" },
+        "adsResetDate": { "type": "string", "maxLength": 20 },
+        "coinsEarnedToday": { "type": "integer" },
+        "completedTasks": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "region",
+        "status",
+        "vipLevel",
+        "coins",
+        "tickets",
+        "referralCode",
+        "referredBy",
+        "referralsCount",
+        "streakDays",
+        "lastDailyClaimDate",
+        "adsWatchedToday",
+        "adsResetDate",
+        "coinsEarnedToday",
+        "completedTasks",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII leaderboard ranking entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "coins": { "type": "integer" },
+        "vipLevel": { "type": "integer" },
+        "referralsCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "coins", "vipLevel", "referralsCount", "updatedAt"]
+    },
+    "RewardTransaction": {
+      "title": "RewardTransaction",
+      "description": "Activity log and notification message for user rewards and games.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": {
+          "type": "string",
+          "enum": ["daily", "ad", "game_win", "game_loss", "task", "referral", "contest", "redeem", "admin_adjust"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "coinsDelta": { "type": "integer" },
+        "ticketsDelta": { "type": "integer" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "type", "title", "description", "coinsDelta", "ticketsDelta", "read", "createdAt"]
+    },
+    "RedemptionRequest": {
+      "title": "RedemptionRequest",
+      "description": "Idempotent reward redemption or transfer request with referenceCode and atomic refund state.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "idempotencyKey": { "type": "string", "minLength": 6, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rewardId": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "rewardTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "costCoins": { "type": "integer" },
+        "costTickets": { "type": "integer" },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["processing", "pending", "completed", "failed", "rejected"] },
+        "refunded": { "type": "boolean" },
+        "adminNote": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceCode", "idempotencyKey", "uid", "userName", "rewardId", "rewardTitle", "costCoins", "costTickets", "destination", "status", "refunded", "createdAt", "updatedAt"]
+    },
+    "RedemptionDispute": {
+      "title": "RedemptionDispute",
+      "description": "User complaint linked 1-to-1 to a redemption order for admin verification and resolution.",
+      "type": "object",
+      "properties": {
+        "redemptionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rewardTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "costCoins": { "type": "integer" },
+        "costTickets": { "type": "integer" },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "resolved_delivered", "resolved_refunded", "rejected"] },
+        "resolution": { "type": "string", "enum": ["none", "delivered", "refunded", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 240 },
+        "resolvedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "redemptionId", "referenceCode", "uid", "userName", "rewardTitle", "destination",
+        "costCoins", "costTickets", "reason", "details", "status", "resolution",
+        "adminNote", "resolvedBy", "createdAt", "updatedAt"
+      ]
+    },
+    "RedemptionAuditEntry": {
+      "title": "RedemptionAuditEntry",
+      "description": "Append-only immutable audit log for every redemption creation, complaint, delivery confirmation, or refund.",
+      "type": "object",
+      "properties": {
+        "redemptionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["user", "admin"] },
+        "action": { "type": "string", "enum": ["created", "completed", "failed_refunded", "dispute_opened", "dispute_resolved"] },
+        "statusBefore": { "type": "string", "maxLength": 40 },
+        "statusAfter": { "type": "string", "maxLength": 40 },
+        "coinsDelta": { "type": "integer" },
+        "ticketsDelta": { "type": "integer" },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "redemptionId", "uid", "actorUid", "actorRole", "action",
+        "statusBefore", "statusAfter", "coinsDelta", "ticketsDelta", "note", "createdAt"
+      ]
+    },
+    "RewardCatalogConfig": {
+      "title": "RewardCatalogConfig",
+      "description": "Admin-managed reward item with policy compliance gating.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subtitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "costCoins": { "type": "integer" },
+        "costTickets": { "type": "integer" },
+        "noteText": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["digital", "contest", "cash", "giftcard"] },
+        "enabled": { "type": "boolean" },
+        "requiresFundingApproval": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subtitle", "costCoins", "costTickets", "noteText", "type", "enabled", "requiresFundingApproval", "updatedAt"]
+    },
+    "ReferralCodeLookup": {
+      "title": "ReferralCodeLookup",
+      "description": "Maps a unique uppercase invite code to its owner UID and public display name.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUid", "ownerName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account and wallet document."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/RewardTransaction" },
+      "description": "User reward history and notification messages."
+    },
+    "/redemptions/{redemptionId}": {
+      "schema": { "$ref": "#/entities/RedemptionRequest" },
+      "description": "Idempotent top-level redemption and transfer orders reviewed by owner."
+    },
+    "/redemptions/{redemptionId}/auditLogs/{auditId}": {
+      "schema": { "$ref": "#/entities/RedemptionAuditEntry" },
+      "description": "Immutable append-only audit trail for every redemption status transition."
+    },
+    "/disputes/{disputeId}": {
+      "schema": { "$ref": "#/entities/RedemptionDispute" },
+      "description": "1-to-1 user complaints linked to redemptions and resolved exclusively by admins."
+    },
+    "/rewardsCatalog/{rewardId}": {
+      "schema": { "$ref": "#/entities/RewardCatalogConfig" },
+      "description": "Admin-controlled reward catalog with policy compliance gates."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard entries without PII."
+    },
+    "/referralCodes/{codeId}": {
+      "schema": { "$ref": "#/entities/ReferralCodeLookup" },
+      "description": "Direct single-document lookup for invite codes."
+    }
+  }
+}

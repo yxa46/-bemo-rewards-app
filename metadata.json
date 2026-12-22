@@ -1,0 +1,8 @@
+{
+  "name": "Remix Bemo Rewards",
+  "description": "تطبيق بيمو للمكافآت اليومية، مشاهدة الإعلانات، الألعاب التفاعلية، والمسابقات مع لوحة المتصدرين ونظام الدعوات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
