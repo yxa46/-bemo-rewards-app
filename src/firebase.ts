@@ -1,15 +1,85 @@
-# GEMINI_API_KEY: Required for Gemini AI API calls.
-# AI Studio automatically injects this at runtime from user secrets.
-GEMINI_API_KEY="MY_GEMINI_API_KEY"
+import { initializeApp } from 'firebase/app';
+import { browserLocalPersistence, getAuth, GoogleAuthProvider, setPersistence } from 'firebase/auth';
+import { doc, getDocFromServer, initializeFirestore } from 'firebase/firestore';
+import { firebaseConfig } from './firebaseConfig';
 
-# APP_URL: The URL where this applet is hosted.
-APP_URL="MY_APP_URL"
+if (!firebaseConfig) {
+  throw new Error('Firebase web app configuration is unavailable.');
+}
 
-# ADMIN_EMAIL: Verified owner Google email allowed to access Admin APIs and project export.
-ADMIN_EMAIL="pphhffddss2156@gmail.com"
+const { firestoreDatabaseId, ...firebaseOptions } = firebaseConfig;
+const app = initializeApp(firebaseOptions);
+export const db = initializeFirestore(
+  app,
+  { experimentalForceLongPolling: true },
+  firestoreDatabaseId
+);
+export const auth = getAuth(app);
+void setPersistence(auth, browserLocalPersistence).catch(() => {
+  // Fallback to default persistence if browser storage is restricted
+});
+export const googleProvider = new GoogleAuthProvider();
 
-# Google AdMob Configuration (Required before enabling real ad rewards)
-ADMOB_APP_ID=
-ADMOB_REWARDED_AD_UNIT_ID=
-ADMOB_SSV_ENABLED=false
-ADMOB_SSV_SHARED_SECRET=
+export enum OperationType {
+  CREATE = 'create',
+  UPDATE = 'update',
+  DELETE = 'delete',
+  LIST = 'list',
+  GET = 'get',
+  WRITE = 'write',
+}
+
+export interface FirestoreErrorInfo {
+  error: string;
+  operationType: OperationType;
+  path: string | null;
+  authInfo: {
+    userId?: string | null;
+    email?: string | null;
+    emailVerified?: boolean | null;
+    isAnonymous?: boolean | null;
+    tenantId?: string | null;
+    providerInfo?: {
+      providerId?: string | null;
+      email?: string | null;
+    }[];
+  };
+}
+
+export function handleFirestoreError(
+  error: unknown,
+  operationType: OperationType,
+  path: string | null
+): never {
+  const errInfo: FirestoreErrorInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth.currentUser?.uid,
+      email: auth.currentUser?.email,
+      emailVerified: auth.currentUser?.emailVerified,
+      isAnonymous: auth.currentUser?.isAnonymous,
+      tenantId: auth.currentUser?.tenantId,
+      providerInfo:
+        auth.currentUser?.providerData?.map((provider) => ({
+          providerId: provider.providerId,
+          email: provider.email,
+        })) || [],
+    },
+    operationType,
+    path,
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
+export async function testConnection(): Promise<void> {
+  try {
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+    }
+  }
+}
+
+void testConnection();
