@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import App from './App.tsx';
+import { firebaseConfig } from './firebaseConfig';
 import './index.css';
 
 if (import.meta.env.PROD) {
@@ -27,10 +27,21 @@ if (import.meta.env.PROD) {
 }
 
 const rootEl = document.getElementById('root');
-if (rootEl) {
-  try {
+if (rootEl && !firebaseConfig) {
+  createRoot(rootEl).render(
+    <main className="grid min-h-screen place-items-center p-6">
+      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+        <h1 className="text-xl font-bold">يتطلب التطبيق إعداد Firebase</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          تسجيل الدخول والمكافآت غير متاحَين حتى يكتمل إعداد Firebase لتطبيق بيمو.
+        </p>
+      </section>
+    </main>
+  );
+} else if (rootEl) {
+  void import('./App.tsx').then(({ default: App }) => {
     createRoot(rootEl).render(<App />);
-  } catch (err) {
+  }).catch((err: unknown) => {
     console.error('Failed to render Bemo app:', err);
     rootEl.innerHTML = `
       <div dir="rtl" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F5F7FB;padding:24px;font-family:sans-serif;color:#0F172A;text-align:center;">
@@ -41,5 +52,5 @@ if (rootEl) {
         </div>
       </div>
     `;
-  }
+  });
 }
