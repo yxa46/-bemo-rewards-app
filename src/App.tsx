@@ -1,3 +1,5 @@
+import appLogo from '../assets/image_950eefd1 (1).jpg';
+
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import {
   Home,
@@ -584,7 +586,7 @@ function BemoApp() {
           className="flex items-center gap-2.5 text-xl font-display font-extrabold text-[#15124A] whitespace-nowrap shrink-0"
         >
           <img
-            src="/icon.svg"
+            src={appLogo}
             alt="Bemo"
             className="w-8 h-8 rounded-lg"
             referrerPolicy="no-referrer"
