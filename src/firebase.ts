@@ -2,6 +2,7 @@ import { initializeApp } from 'firebase/app';
 import { browserLocalPersistence, getAuth, GoogleAuthProvider, setPersistence } from 'firebase/auth';
 import { doc, getDocFromServer, initializeFirestore } from 'firebase/firestore';
 
+export
 const firebaseConfig = {
   apiKey: "AIzaSyDaqYSc3z5Bhh12mFOnEdFQSNHA0pU2qXs",
   authDomain: "gifted-incline-r91ww.firebaseapp.com",
