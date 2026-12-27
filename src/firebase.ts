@@ -1,7 +1,16 @@
 import { initializeApp } from 'firebase/app';
 import { browserLocalPersistence, getAuth, GoogleAuthProvider, setPersistence } from 'firebase/auth';
 import { doc, getDocFromServer, initializeFirestore } from 'firebase/firestore';
-import { firebaseConfig } from './firebaseConfig';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDaqYSc3z5Bhh12mFOnEdFQSNHA0pU2qXs",
+  authDomain: "gifted-incline-r91ww.firebaseapp.com",
+  projectId: "gifted-incline-r91ww",
+  storageBucket: "gifted-incline-r91ww.firebasestorage.app",
+  messagingSenderId: "828669627798",
+  appId: "1:828669627798:web:ae331d0ecab92d9dfea1b7"
+};
+
 
 if (!firebaseConfig) {
   throw new Error('Firebase web app configuration is unavailable.');
