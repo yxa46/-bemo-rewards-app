@@ -1,4 +1,4 @@
-import appLogo from '../assets/image_950eefd1 (1).jpg';
+import appLogo from './image_950eefd1.jpg';
 
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import {
