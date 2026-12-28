@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import bemoLogo from '../image_950eefd1.jpg';
+
 import {
   Bell,
   CalendarCheck,
@@ -161,7 +163,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="md:col-span-5 flex justify-center md:justify-end">
             {!heroImgFailed ? (
               <img
-                src="/src/assets/images/hero_treasure_box_1797278551400.jpg"
+                src={bemoLogo}
+                
                 alt="صندوق مكافآت بيمو"
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgFailed(true)}
