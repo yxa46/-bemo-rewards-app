@@ -115,7 +115,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
         </div>
+              </div>
       </section>
+      
 
       <div className="px-4 md:px-0 space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
