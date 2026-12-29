@@ -151,10 +151,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span className="text-sm font-bold text-amber-300" dir="ltr">{timer}</span>
                 <span className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-amber-500/20 text-amber-300 text-sm font-bold"><Check className="w-4 h-4" /> تم</span>
               </div>
-            ) :              <button onClick={claim} disabled={claiming} className="min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold text-sm">
+                  ) : (
+              <button onClick={claim} disabled={claiming} className="min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold text-sm">
                 {claiming ? 'جاري الاستلام...' : 'استلم +500 عملة'}
               </button>
-                        )}
+            )}
+            
             
           </div>
         </div>
