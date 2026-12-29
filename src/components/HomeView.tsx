@@ -102,7 +102,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <div className="flex items-center gap-1.5 text-xs text-amber-300 font-semibold"><Coins className="w-4 h-4 text-yellow-400" /><span>رصيدك الذهبي</span></div>
                 <div className="text-2xl font-extrabold text-amber-400">{profile.coins.toLocaleString('en-US')}</div>
                 <div className="text-xs text-amber-200/70">نقطة</div>
-              </div>
+              <div className="text-2xl font-extrabold text-amber-400">{profile.coins.toLocaleString('en-US')}</div>
+                
               <div className="h-12 w-px bg-amber-400/30" />
               <div className="flex items-center gap-3 text-right">
                 <div>
