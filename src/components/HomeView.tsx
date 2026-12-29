@@ -154,7 +154,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
             ) :              <button onClick={claim} disabled={claiming} className="min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold text-sm">
                 {claiming ? 'جاري الاستلام...' : 'استلم +500 عملة'}
               </button>
-            )}
+                        )}
+            
           </div>
         </div>
 
