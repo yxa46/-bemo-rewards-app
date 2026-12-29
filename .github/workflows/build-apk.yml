@@ -18,10 +18,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
 
       - name: Install dependencies and build web
@@ -29,11 +29,16 @@ jobs:
           npm install
           npm run build
 
-      - name: Setup Android platform
+      - name: Setup Android platform and App Icon
         run: |
-          npm install @capacitor/android
+          npm install @capacitor/android @capacitor/assets
           if [ ! -d "android" ]; then
             npx cap add android
+          fi
+          if [ -f "image_950eefd1.jpg" ]; then
+            mkdir -p assets
+            cp image_950eefd1.jpg assets/icon.png
+            npx capacitor-assets generate --android
           fi
           npx cap sync android
 
