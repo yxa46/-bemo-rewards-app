@@ -149,43 +149,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span className="text-sm font-bold text-amber-300" dir="ltr">{timer}</span>
                 <span className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-amber-500/20 text-amber-300 text-sm font-bold"><Check className="w-4 h-4" /> تم</span>
               </div>
-            ) :
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center shrink-0"><Gift className="w-6 h-6 text-amber-400" /></div>
-            <div><h2 className="font-display text-lg font-extrabold text-amber-300">مكافأتك اليومية الملكية!</h2><p className="text-xs text-amber-100/70">عد كل يوم واستلم هديتك الذهبية.</p></div>
-          </div>
-          <div className="self-end sm:self-center">
-            {dailyClaimedToday ? (
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-bold text-amber-300" dir="ltr">{countdown}</span>
-                <span className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-amber-500/20 text-amber-300 text-sm font-bold"><Check className="w-4 h-4" /> تم</span>
-              </div>
-            ) : (
-              <button onClick={handleDailyClick} disabled={claimingDaily} className="min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold text-sm shadow-md">
-                {claimingDaily ? 'جاري الاستلام...' : 'استلم +500 عملة'}
+            ) :              <button onClick={claim} disabled={claiming} className="min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold text-sm">
+                {claiming ? 'جاري الاستلام...' : 'استلم +500 عملة'}
               </button>
             )}
           </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-2.5 md:gap-4">
-          <button onClick={onOpenWatchAds} className={quickBtn}>
-            <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><Play className="w-5 h-5 fill-current" /></div>
-            <span className="text-[11px] font-semibold text-amber-100">شاهد إعلانات</span>
-          </button>
-          <button onClick={handleDailyClick} className={quickBtn}>
-            <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><Gift className="w-5 h-5" /></div>
-            <span className="text-[11px] font-semibold text-amber-100">مكافأة يومية</span>
-          </button>
-          <button onClick={onOpenTasks} className={quickBtn}>
-            <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><CheckCircle2 className="w-5 h-5" /></div>
-            <span className="text-[11px] font-semibold text-amber-100">المهام</span>
-          </button>
-          <button onClick={onShareReferral} className={quickBtn}>
-            <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><Users className="w-5 h-5" /></div>
-            <span className="text-[11px] font-semibold text-amber-100">ادعُ أصدقاء</span>
-          </button>
+        <div className="grid grid-cols-4 gap-2.5">
+          {shortcuts.map(({ label, Icon, fn }) => (
+            <button key={label} onClick={fn} className="bg-[#161410] rounded-2xl p-3 border border-amber-500/30 flex flex-col items-center gap-2">
+              <div className="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><Icon className="w-5 h-5" /></div>
+              <span className="text-[11px] font-semibold text-amber-100">{label}</span>
+            </button>
+          ))}
         </div>
+
 
         <section className="space-y-3">
           <h2 className="font-display text-lg font-extrabold text-amber-300">إنجازك اليومي</h2>
