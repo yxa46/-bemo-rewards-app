@@ -149,25 +149,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span className="text-sm font-bold text-amber-300" dir="ltr">{timer}</span>
                 <span className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-amber-500/20 text-amber-300 text-sm font-bold"><Check className="w-4 h-4" /> تم</span>
               </div>
-            ) : (
-              <button onClick={claim} disabled={claiming} className="min-h-[44px] px-5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-black font-extrabold text-sm">
-<div className="flex items-center gap-4">
-              <div className={iconBox}><Trophy className="w-6 h-6" /></div>
-              <div><h2 className="font-display text-lg font-extrabold text-amber-300">قائمة المتصدرين</h2><p className="text-xs text-amber-100/70">نافس على الصدارة واكسب الجوائز</p></div>
-            </div>
-            <div className={arrowBox}><ChevronLeft className="w-5 h-5" /></div>
-          </button>
-
-          <button onClick={onShareReferral} className={darkCard}>
-            <div className="flex items-center gap-4">
-              <div className={iconBox}><Share2 className="w-6 h-6" /></div>
-              <div><h2 className="font-display text-lg font-extrabold text-amber-300">شارك التطبيق واربح</h2><p className="text-xs text-amber-100/70">اربح 1,000 عملة ذهبية عند كل مشاركة</p></div>
-            </div>
-            <div className={arrowBox}><ChevronLeft className="w-5 h-5" /></div>
-          </button>
-        </div>
-
-        <div className="rounded-2xl bg-gradient-to-l from-[#261E11] to-[#17130B] border border-amber-400/50 text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            ) :
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center shrink-0"><Gift className="w-6 h-6 text-amber-400" /></div>
             <div><h2 className="font-display text-lg font-extrabold text-amber-300">مكافأتك اليومية الملكية!</h2><p className="text-xs text-amber-100/70">عد كل يوم واستلم هديتك الذهبية.</p></div>
