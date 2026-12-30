@@ -202,7 +202,6 @@ function BemoApp() {
   }
 };
   
-  };
 
   const handleSignOut = async () => {
     await signOut(auth);
