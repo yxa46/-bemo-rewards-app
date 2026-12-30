@@ -42,6 +42,14 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Configure AdMob App ID in AndroidManifest
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "com.google.android.gms.ads.APPLICATION_ID" "$MANIFEST"; then
+            sed -i 's|<application|<application android:usesCleartextTraffic="true"|g' "$MANIFEST"
+            sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/>\n    </application>|g' "$MANIFEST"
+          fi
+
       - name: Build Debug APK
         run: |
           cd android
@@ -53,3 +61,4 @@ jobs:
         with:
           name: bemo-rewards-apk
           path: android/app/build/outputs/apk/debug/*.apk
+
