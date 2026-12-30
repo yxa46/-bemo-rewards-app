@@ -3,16 +3,16 @@
   "appName": "Bemo Rewards",
   "webDir": "dist",
   "server": {
-    "url": "https://onrender.com",
+    "url": "https://bemo-rewards-app-1.onrender.com",
     "androidScheme": "https",
     "cleartext": true,
     "allowNavigation": [
-      "https://onrender.com",
+      "bemo-rewards-app-1.onrender.com",
       "*.onrender.com",
       "*.google.com",
       "*.googleapis.com",
       "*.firebaseapp.com",
-      "https://google.com"
+      "accounts.google.com"
     ]
   },
   "android": {
