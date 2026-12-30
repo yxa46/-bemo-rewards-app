@@ -1,6 +1,7 @@
 import appLogo from './image_950eefd1.jpg';
 
-import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
+import { onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut, User } from 'firebase/auth';
+
 import {
   Home,
   MessageSquare,
@@ -187,14 +188,20 @@ function BemoApp() {
     const res = await openAdPrivacyOptions();
     showToast(res.message);
   }, [showToast]);
-
   const handleSignIn = async () => {
-    try {
-      await signInWithPopup(auth, googleProvider);
-      showToast('تم تسجيل الدخول بنجاح');
-    } catch {
-      showToast('تم إلغاء تسجيل الدخول');
+  try {
+    const isAndroidWebView = /wv|Android.*Version\/[\d.]+/i.test(navigator.userAgent) || Boolean((window as any).Capacitor?.isNativePlatform?.());
+    if (isAndroidWebView) {
+      await signInWithRedirect(auth, googleProvider);
+      return;
     }
+    await signInWithPopup(auth, googleProvider);
+    showToast('تم تسجيل الدخول بنجاح');
+  } catch {
+    showToast('تم إلغاء تسجيل الدخول');
+  }
+};
+  
   };
 
   const handleSignOut = async () => {
